@@ -26,8 +26,19 @@ Query `chain_getBlockHash` with `[0]`. Expect `0x695032bed18c99235e1f373a0621dad
 
 ## Wallets and bounties
 
-The reference programs use a local node by default. Install the reference tools, then use `vanite-wallet address` to create a testnet account locally. To use an existing reference wallet, pass `--directory` pointing to its participant data directory. Back up this directory privately. It contains the account secret, independent buyer job keys and any saved finder offsets. Knowledge of an account address alone does not restore those secrets. [Tools and installation](https://github.com/Vanite-VNTE/vanite-tools)
+Install the release kit with `python -m pip install .` in an active Python virtual environment. The kit installs the native worker alongside the miner, wallet and explorer commands. All three programs default to a local node. For a new account, run `vanite-wallet address`. [Tools and installation](https://github.com/Vanite-VNTE/vanite-tools)
+
+For an existing desktop wallet, back up the whole participant directory privately, then run `vanite-wallet --directory OLD_DIRECTORY address` and compare the result with your original receiving address. A desktop directory contains `wallet/buyer-key.json`. A standalone v2 wallet instead contains a JSON file named for the genesis hash directly in its directory. Stop the old wallet, back it up, and import it into a fresh directory with the following commands. Substitute your original receiving address for `0xYOUR_ADDRESS`.
+
+~~~sh
+vanite-wallet --directory NEW_DIRECTORY import-v2 OLD_DIRECTORY --expect-address 0xYOUR_ADDRESS
+vanite-wallet --directory NEW_DIRECTORY address
+~~~
+
+The offline import preserves the participant key, buyer job keys, saved finder offsets and pending signed transaction. Use the new directory with the miner and wallet. A pending transaction is sent only when you choose `resume`. Protect the wallet and backup with owner-only permissions. Both contain plaintext secrets.
 
 `vanite-miner --gui` opens the desktop miner. Start mining with personal address search off for block rewards alone. To find a bounty while mining, open the marketplace, select an open listing and start its search. After a match, use **Claim match** while the wallet still has time to reserve, confirm and deliver. Fund the finder wallet for both transaction fees. Confirm payment on your own selected chain.
 
-A buyer can open a suffix bounty worth 5 test VNTE for 720 blocks with `vanite-wallet post suffix cafe 5 720`. The reference wallet uses a 1 VNTE opening fee in addition to the principal. The buyer can recover the final key after payment with `vanite-wallet recover ID`. Keep the recovered key file private. An unpaid bounty automatically unlocks at its refund height.
+A buyer can open a suffix bounty worth 5 test VNTE for 720 blocks with `vanite-wallet post suffix cafe 5 720`. The reference wallet charges a 1 VNTE opening fee in addition to the principal. Consensus accepts 6–1,440 blocks. Reference finders need at least 16 blocks remaining just to start a claim, and a busy transaction pool raises that minimum. Allow additional blocks for the search itself.
+
+As soon as the reservation reaches an RPC node or peer, its recipient can compute the address. A recipient of the reveal can read the offset before inclusion. Only a successful delivery on the selected branch pays the finder. The buyer can recover the final key after payment with `vanite-wallet recover ID`. Keep the recovered key file private. An unpaid bounty unlocks at its refund height.

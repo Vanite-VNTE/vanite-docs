@@ -10,9 +10,9 @@ Vanite is a standalone proof-of-work blockchain whose mining loop produces secp2
 
 ### What the buyer and miner exchange
 
-A buyer generates a fresh secret scalar and publishes its public point, an address pattern, the reward, and a block deadline. A finder searches using a blinded point. On a match, the finder reserves the bounty by proving knowledge of a secret offset. A later transaction reveals that offset and moves the locked principal to the recorded finder. Combining the offset with the original secret gives the buyer the private key.
+A buyer generates a fresh secret scalar and publishes its public point, an address pattern, the reward and a block deadline. A finder searches using a blinded point. On a match, the finder submits a reservation proving knowledge of a secret offset. A second transaction reveals the offset. When a valid reveal executes on the selected chain, the ledger pays the reserved finder. Combining the offset with the original secret gives the buyer the private key.
 
-The address becomes public at reservation. The buyer can spend from it after learning the offset. Settlement depends on inclusion in the selected proof-of-work chain. A finder who reveals near expiry, or whose payment disappears in a reorganization, can lose payment after disclosure. The protocol and the reference wallet address different parts of this risk.
+Anyone who receives the reservation can compute the vanity address before a block includes it. Anyone who receives the reveal can read the offset then, too. The buyer can derive the spending key as soon as it learns that offset. A late or excluded reveal can therefore give the buyer the key without paying the finder. A chain reorganization can also reverse a payment after disclosure.
 
 ### Network parameters
 
@@ -64,7 +64,7 @@ At opening height O the chain locks the principal until H=O+L, where 6 <= L <= 1
 
 ### Disclosure policy
 
-The reference wallet waits for three confirmations including the reservation block, checks an active peer and a synchronized head, and preserves at least twelve blocks of delivery margin with an allowance for pending traffic. It checks again before broadcasting a reveal, including when resuming a saved submission. A sufficiently deep reorganization, delayed inclusion or a misleading RPC endpoint can still separate disclosure from payment. Running a validating node lets a participant make that decision from its own selected chain.
+The reference wallet counts three confirmations including the reservation block. Before sending the scalar it checks its RPC node's reported sync status, peer count, selected head and reservation. It requires more than twelve blocks until refund, or more when pending traffic raises the margin. It repeats these checks when resuming a reveal. Delayed inclusion, a reorganization or a misleading endpoint can still cost the finder its payment.
 
 ---
 
@@ -86,6 +86,6 @@ The node implements networking, archive storage, PoW verification and the native
 
 ### Further reading
 
-The companion protocol specification gives the byte layout, exact integer target adjustment, transaction encoding, genesis identifier and RPC methods. The node source pins the Polkadot SDK revision used by the implementation. SEC 2 defines secp256k1 and BIP340 defines the reservation signature algorithm.
+The protocol specification gives the byte layout, integer target adjustment, transaction encoding and genesis identifier. The testnet guide lists the RPC methods. The node source pins the Polkadot SDK revision. SEC 2 defines secp256k1 and BIP340 defines the reservation signature algorithm.
 
-[Vanite protocol specification](PROTOCOL.md) · [Vanite node](https://github.com/Vanite-VNTE/vanite-node) · [Reference software](https://github.com/Vanite-VNTE/vanite-tools) · [SEC 2](https://www.secg.org/sec2-v2.pdf) · [BIP340](https://bips.dev/340/)
+[Protocol specification](PROTOCOL.md) · [Testnet and RPC guide](TESTNET.md) · [Vanite node](https://github.com/Vanite-VNTE/vanite-node) · [Reference software](https://github.com/Vanite-VNTE/vanite-tools) · [SEC 2](https://www.secg.org/sec2-v2.pdf) · [BIP340](https://bips.dev/340/)
