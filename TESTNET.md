@@ -42,3 +42,13 @@ The offline import preserves the participant key, buyer job keys, saved finder o
 A buyer can open a suffix bounty worth 5 test VNTE for 720 blocks with `vanite-wallet post suffix cafe 5 720`. The reference wallet charges a 1 VNTE opening fee in addition to the principal. Consensus accepts 6–1,440 blocks. Reference finders need at least 16 blocks remaining just to start a claim, and a busy transaction pool raises that minimum. Allow additional blocks for the search itself.
 
 As soon as the reservation reaches an RPC node or peer, its recipient can compute the address. A recipient of the reveal can read the offset before inclusion. Only a successful delivery on the selected branch pays the finder. The buyer can recover the final key after payment with `vanite-wallet recover ID`. Keep the recovered key file private. An unpaid bounty unlocks at its refund height.
+
+## Search for a friend
+
+You can search for a friend's vanity address while mining blocks. The finder receives block rewards at their usual address. The friend owns the vanity address. They can arrange the search directly without a bounty, transaction or fee.
+
+1. The owner runs `vanite-wallet create-request my-request` offline and keeps the new folder private. They send the finder only `public-request.json` and their desired hexadecimal prefix.
+2. The finder runs `vanite-miner --prefix cafe --public-request public-request.json`, substituting the agreed prefix and path. On a match, the miner prints the path to a receipt JSON file. The finder sends that file to the owner.
+3. The owner runs `vanite-wallet recover-receipt my-request RECEIPT_FILE` offline. The wallet verifies the match and writes the spending key inside the original request folder.
+
+The desktop miner offers **My requests** for creation and recovery. The finder can select **Choose file…**, enter the prefix and start mining. Use **Copy receipt path** on the matching row under **Vanity matches** to locate the file to return. [Miner and wallet guide](https://github.com/Vanite-VNTE/vanite-tools#search-for-a-friend)
