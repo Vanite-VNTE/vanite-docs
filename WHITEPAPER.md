@@ -2,7 +2,7 @@
 
 ## VanityPoW and split-key address bounties
 
-Vanite contributors · Public testnet · December 2026
+Vanite contributors · Public testnet v3 · December 2026
 
 ### Abstract
 
@@ -10,9 +10,9 @@ Vanite is a standalone proof-of-work blockchain whose mining loop produces secp2
 
 ### What the buyer and miner exchange
 
-A buyer generates a fresh secret scalar and publishes its public point, an address pattern, the reward and a block deadline. A finder searches using a blinded point. On a match, the finder submits a reservation proving knowledge of a secret offset. A second transaction reveals the offset. When a valid reveal executes on the selected chain, the ledger pays the reserved finder. Combining the offset with the original secret gives the buyer the private key.
+A buyer generates a fresh secret scalar and publishes its public point, an address pattern, the reward and a lifetime in blocks. A finder searches using a blinded point and binds the work to the bounty and the finder's payout account. On a match the finder signs one claim containing the work and its secret offset. The runtime checks the claim and pays the signer from the buyer's held funds. The buyer combines the offset with the original secret to recover the private key.
 
-Anyone who receives the reservation can compute the vanity address before a block includes it. Anyone who receives the reveal can read the offset then, too. The buyer can derive the spending key as soon as it learns that offset. A late or excluded reveal can therefore give the buyer the key without paying the finder. A chain reorganization can also reverse a payment after disclosure.
+Anyone who receives a broadcast claim can read the offset before a block includes it. The buyer can then derive the spending key. A late or excluded claim can give the buyer the key without paying the finder. A chain reorganization can also reverse a payment after disclosure.
 
 ### Network parameters
 
@@ -54,17 +54,17 @@ X + U = X + tG = B + (s + i)G
 z     = (x + t) mod n                 buyer's final spending scalar
 ~~~
 
-The finder knows the offset and the final public point. Recovering z from that information requires recovering the buyer's secret. The buyer knows x and can verify a reservation, but recovering t from U is a discrete-log problem when the offset has sufficient entropy. An independent secret blind keeps an enumerable counter from exposing the offset. Participants generate fresh job keys and keep wallet signing keys independent of offsets.
+The finder knows the offset and the final public point. Recovering z from that information requires recovering the buyer's secret. An independent secret blind keeps an enumerable counter from exposing the offset during a search. The reference wallet generates a fresh buyer secret for every bounty and every personal vanity address. Use one private request for each direct delivery. Copies of a request contain the same secret.
 
 ### Who gets paid
 
-A reservation carries the finder's compressed payout public key F, the full point U, and a BIP340 proof under U's x-only key. The proof signs a SHA-256 digest binding the chain genesis, bounty ID, F and U, including U's parity. An ordinary transaction signature also authenticates the sender. The first valid reservation included on the selected branch wins exclusivity. Copying it carries the same payee. Anyone who knows t can relay delivery, and the ledger pays the address derived from F.
+The search preheader carries a 16-byte tag derived from the chain genesis, bounty ID, finder's account and blinded base B. A signed claim supplies the offset t, the preheader and the candidate counter. The runtime recomputes the tag for the signer, checks that the mined curve point equals X+tG and verifies the resulting address against the buyer's pattern. Relaying the same signed claim preserves its payee.
 
-At opening height O the chain locks the principal until H=O+L, where 6 <= L <= 1440. A reservation at R must satisfy O < R <= H-5. Delivery at D requires R < D < H and exact equality between the full encodings of tG and U. At the beginning of H the chain refunds an unsettled bounty. Each successful delivery or refund consumes the hold once on that branch.
+At opening height O the chain holds at least one VNTE. A claim can succeed after O and before H=O+L, where 6 <= L <= 1440. The first valid claim included on the selected branch pays its signer. At H an unpaid bounty becomes refundable. Each block clears up to 32 due records in deadline order. Any signed account may settle an overdue record during a backlog.
 
 ### Disclosure policy
 
-The reference wallet counts three confirmations including the reservation block. Before sending the scalar it checks its RPC node's reported sync status, peer count, selected head and reservation. It requires more than twelve blocks until refund, or more when pending traffic raises the margin. It repeats these checks when resuming a reveal. Delayed inclusion, a reorganization or a misleading endpoint can still cost the finder its payment.
+The reference wallet counts three confirmations including the opening block. It checks the approved terms, current selected head, sync status and a three-block inclusion margin through its own validating node. It checks eligibility again before retrying a signed claim. Delayed inclusion and reorganizations can still leave a finder unpaid after disclosure.
 
 ---
 
@@ -82,10 +82,10 @@ For height h >= 1, era e=floor((h-1)/2,100,000). The subsidy in atoms is floor(5
 
 ### Participant software
 
-The node implements networking, archive storage, PoW verification and the native ledger. The reference miner can work for a block reward alone, search a personal pattern, or select an on-chain bounty. The wallet signs locally and stores the buyer's job secret before submitting an opening. The read-only explorer queries blocks, accounts and bounties from a selected node. The v2 testnet supports literal lowercase hexadecimal prefixes and suffixes of one to forty digits.
+The node implements networking, archive storage, PoW verification and the native ledger. The reference miner can work for a block reward alone, search a personal pattern, or select an on-chain bounty. The wallet stores the buyer's secret before submitting an opening. It signs locally and requests the SDK fee from its own archive node. The explorer indexes included transactions and their actual fees. V3 bounties support lowercase hexadecimal prefixes and suffixes of one to forty digits.
 
 ### Further reading
 
-The protocol specification gives the byte layout, integer target adjustment, transaction encoding and genesis identifier. The testnet guide lists the RPC methods. The node source pins the Polkadot SDK revision. SEC 2 defines secp256k1 and BIP340 defines the reservation signature algorithm.
+The protocol specification gives the preheader layout, target adjustment, SDK transaction encoding and genesis identifier. The testnet guide lists the RPC methods. The node source pins the Polkadot SDK revision. SEC 2 defines the secp256k1 curve.
 
-[Protocol specification](PROTOCOL.md) · [Testnet and RPC guide](TESTNET.md) · [Vanite node](https://github.com/Vanite-VNTE/vanite-node) · [Reference software](https://github.com/Vanite-VNTE/vanite-tools) · [SEC 2](https://www.secg.org/sec2-v2.pdf) · [BIP340](https://bips.dev/340/)
+[Protocol specification](PROTOCOL.md) · [Testnet and RPC guide](TESTNET.md) · [Node source](https://github.com/Vanite-VNTE/vanite-node/tree/v0.3.0) · [Reference software](https://github.com/Vanite-VNTE/vanite-tools/tree/v0.4.0) · [SEC 2](https://www.secg.org/sec2-v2.pdf)

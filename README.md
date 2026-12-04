@@ -6,8 +6,9 @@ Vanite (VNTE) is a proof-of-work blockchain where miners can also search for spl
 |---|---|
 | Public testnet v3, downloads and security changes | [v3 network and findings](TESTNET-V3.md) |
 | Whitepaper | [Download the PDF](Vanite-Whitepaper.pdf) · [Read the Markdown](WHITEPAPER.md) |
-| Historical v2 consensus, issuance and bounty transactions | [v2 protocol specification](PROTOCOL.md) |
-| Historical v2 node and wallet guide | [v2 testnet guide](TESTNET.md) |
+| V3 consensus, issuance, fees and bounty transactions | [Protocol specification](PROTOCOL.md) |
+| V3 node, wallet and RPC setup | [Testnet guide](TESTNET.md) |
+| Historical v2 documentation | [v2 protocol, guides and whitepaper](https://github.com/Vanite-VNTE/vanite-docs/tree/8578dff103b5fda7a31283897b78feeac370967f) |
 | Node source and release binaries | [vanite-node](https://github.com/Vanite-VNTE/vanite-node) |
 | Miner, wallet and explorer | [vanite-tools](https://github.com/Vanite-VNTE/vanite-tools) |
 
