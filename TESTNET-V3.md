@@ -1,6 +1,8 @@
-# Vanite local testnet v3
+# Vanite public testnet v3
 
-The local node starts from an empty genesis with eight VNTE decimal places, H160 secp256k1 accounts and the existing PoW subsidy schedule. Build the `testnet-v3` branches of `vanite-node` and `vanite-tools`. Run the archive node on loopback port 9946. Mine on that node to obtain the first funds. The local rehearsal genesis is `0x0dbc02ba297bf231e33bb7bd4f37a89812d1f666536efa8f8efc90eff796e804`. Its initial target is intentionally easy for CPU testing.
+The public genesis is `0x0d07c2c24eba3c6adebcfa2145a63edcf60dc0a573f5483560eeedcfacfe49d1`. Its difficulty anchor is December 4, 2026 at 16:00 UTC. The bootstrap peer is `seed.vanite.org:30333`. Public v3 starts with zero issuance, eight VNTE decimal places and H160 secp256k1 accounts. Miners earn the first test VNTE. V2 balances, nonces and open bounties belong to the v2 ledger. Existing private keys still derive the same addresses.
+
+Install the public v3 node and use a fresh data directory. Start it with `vanite-node --chain public-v3 --base-path ./public-v3-data --no-mdns`. Desktop and the CLI sign through the local archive node on port 9946. [Node v0.3.0](https://github.com/Vanite-VNTE/vanite-node/releases/tag/v0.3.0) · [Desktop and tools v0.4.0](https://github.com/Vanite-VNTE/vanite-tools/releases/tag/v0.4.0) · [Ubuntu seed cutover](https://github.com/Vanite-VNTE/vanite-node/blob/v0.3.0/SEED-V3.md)
 
 ## Transactions and fees
 
@@ -16,7 +18,7 @@ Claims get a per-bounty pool conflict tag and reserved operational block capacit
 
 ## Original security findings
 
-| # | Severity | Finding | Local v3 change |
+| # | Severity | Finding | V3 change |
 |---|---|---|---|
 | 1 | High | Selected RPC can induce premature offset disclosure | The validating loopback node handles signing, fee queries, retries and submission. The signed claim binds the finder. |
 | 2 | High | Untrusted decimals change signed transfer amounts or fees | The wallet requires eight decimals and converts amounts locally. |
@@ -38,10 +40,14 @@ Claims get a per-bounty pool conflict tag and reserved operational block capacit
 
 PoW settlement is probabilistic. A buyer can learn a broadcast scalar even if the claim is later censored, expires, or is removed by a reorganization. The finder binding prevents another signer from collecting the reward with that same proof. Block producers control inclusion, and independent valid claims can still compete.
 
-A split-key request copied before consumption is the same underlying secret on both machines. Keep one authoritative private request and use a fresh request for another address. Previously exported v2 keys that shared a base retain their original exposure. The local-v3 genesis starts a separate ledger.
+A split-key request copied before consumption contains the same secret on both machines. Keep one authoritative private request and use a fresh request for another address. Previously exported v2 keys that shared a base retain their original exposure.
 
-The explorer's proxied deployment requires the actual ingress IP and one trusted hop that replaces forwarded client addresses. The local rehearsal uses provisional call weights and an easy PoW target. Public-network fee calibration, network parameters and rollout are separate release decisions.
+The explorer's proxied deployment requires the actual ingress IP and one trusted hop that replaces forwarded client addresses. The opening public mining target uses the v2 launch estimate of 500 million candidates per second and a 60-second block interval. The network retargets as mining proceeds.
 
-## Local verification
+## Release verification
 
-Run `cargo test --locked --workspace` in the node repository. In the tools repository, `python -m unittest discover -v -s tests` runs the client tests. Set `VANITE_WORKER` to the native executable to include worker recovery. For the two-node rehearsal, run two local archive nodes with separate databases on RPC ports 9946 and 9947 and connect them over loopback. Set `VANITE_V3_INTEGRATION=1` and `VANITE_V3_SECOND_NODE=1` to include mining, transfer, claim, retry, refund, archive recovery, explorer indexing and peer synchronization checks. These integration tests create disposable wallets and mine blocks on the local genesis.
+The packaged Windows and Linux nodes synchronized across two machines. The 27 client tests covered mining, payment, claiming, wallet restart, key recovery, explorer indexing and peer synchronization. In a separate settlement run, 36 funded bounties had the same deadline. The nodes released 32 principals in the first block and four in the next. Both nodes agreed on the block hash and final held balance.
+
+On the rehearsal's Xeon Gold 5215, the SDK charged 0.00432770 VNTE for a transfer, 0.45184770 for a one-character opening, and 0.40207670 for a finder claim. Each charge matched its prior quote. Eleven warm, loopback RPC replays of each accepted block gave median execution response times of 2.04 ms for an empty block, 2.98 ms for the transfer, 3.35 ms for the opening, 4.53 ms for the claim and 4.13 ms for the 32 refunds. These whole-block observations include database and RPC overhead. They establish a testnet baseline for these workloads. Full FRAME weight benchmarking and sustained public throughput remain unmeasured.
+
+To repeat the checks, run `cargo test --locked --workspace` in the node repository. Use the explicit `--chain local-v3` profile for disposable nodes. Its easy target and genesis `0x0dbc02ba297bf231e33bb7bd4f37a89812d1f666536efa8f8efc90eff796e804` support CPU testing. Run two nodes with separate databases and connect them. Set `VANITE_NETWORK=local-v3`, `VANITE_WORKER` to the native worker, `VANITE_V3_INTEGRATION=1` and `VANITE_V3_SECOND_NODE=1`, then run `python -m unittest discover -v -s tests` in the tools repository. The primary wallet RPC is loopback port 9946. The second RPC defaults to loopback port 9947 and can be selected with `VANITE_V3_SECOND_RPC`.
