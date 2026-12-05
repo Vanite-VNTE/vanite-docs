@@ -4,6 +4,8 @@ The public genesis is `0x0d07c2c24eba3c6adebcfa2145a63edcf60dc0a573f5483560eeedc
 
 Install the public v3 node and use a fresh data directory. Start it with `vanite-node --chain public-v3 --base-path ./public-v3-data --no-mdns`. Desktop and the CLI sign through the local archive node on port 9946. [Node v0.3.0](https://github.com/Vanite-VNTE/vanite-node/releases/tag/v0.3.0) · [Desktop and tools v0.4.0](https://github.com/Vanite-VNTE/vanite-tools/releases/tag/v0.4.0) · [Ubuntu seed cutover](https://github.com/Vanite-VNTE/vanite-node/blob/v0.3.0/SEED-V3.md)
 
+The network also has a 0% fee mining pool for `vanite/1` Stratum clients. [Pool guide](POOL.md) · [Live pool dashboard](https://pool.vanite.org/)
+
 ## Transactions and fees
 
 The outer transaction is a signed SDK v4 extrinsic. Its signed extensions cover the runtime spec and transaction versions, genesis, era, nonce, dispatch weight and transaction payment. The reference wallet signs mortal transactions using a 64-block era and a zero tip. Its trusted validator checks the fixed eight-decimal denomination. Other participants can sign a tip. Transaction payment charges for encoded length and execution weight, and the PoW author receives the fees. A dispatched failure still pays the SDK fee. The wallet and explorer use the block's dispatch events to report the outcome.

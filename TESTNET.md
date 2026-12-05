@@ -8,6 +8,10 @@ Download the x86-64 node and Desktop or CLI archive for your operating system. V
 
 On Windows run `.\vanite-node.exe` with the same arguments. The default public seed is `seed.vanite.org:30333`. Allow inbound TCP 30333 to accept peers on your own node. The node keeps archive state and provides JSON-RPC on loopback port 9946. The wallet signs and submits through its own validating node at `http://127.0.0.1:9946`. The node selected for mining or listings can be different. [Seed operator cutover](https://github.com/Vanite-VNTE/vanite-node/blob/v0.3.0/SEED-V3.md)
 
+## Mine with the public pool
+
+The testnet v3 pool accepts `vanite/1` Stratum clients at `stratum+tls://pool.vanite.org:3443` and charges a 0% pool fee. Use your public Vanite receiving address as the worker name. [Connection settings and payouts](POOL.md) · [Pool dashboard](https://pool.vanite.org/)
+
 ## Verify your node
 
 Query `chain_getBlockHash` with `[0]`. Expect `0x0d07c2c24eba3c6adebcfa2145a63edcf60dc0a573f5483560eeedcfacfe49d1`. Check peers and sync with `system_health`. Use `vanity_tip` for the selected height, hash and cumulative work. This PoW chain can report genesis as the finalized head while its selected chain advances.
