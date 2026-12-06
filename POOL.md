@@ -4,7 +4,7 @@ The public testnet v3 pool pays block rewards in test VNTE and charges a **0% po
 
 ## Connect a miner
 
-Download Vanite Desktop or the Reference Miner v0.6.0 for Windows or Linux x86-64. Both support ordinary pool mining and miner-selected searches. Verify your archive against the release SHA-256 manifest. [Desktop and Reference Miner downloads](https://github.com/Vanite-VNTE/vanite-tools/releases/tag/v0.6.0)
+Download Vanite Desktop or the Reference Miner v0.7.0 for Windows or Linux x86-64. Both support ordinary pool mining and miner-selected searches. Verify your archive against the release SHA-256 manifest. [Desktop and Reference Miner downloads](https://github.com/Vanite-VNTE/vanite-tools/releases/tag/v0.7.0)
 
 In **Desktop → Miner**, choose **Pool (TLS)** for ordinary pool mining or **Pool + search (TLS)** to search while earning shares. Select CPU or GPU and press **Start mining**. Leave the reward address blank to use your active wallet or enter a public testnet receiving address. **Accepted shares** counts work credited in this session. **Pool (TCP)** uses the plain TCP port. **Solo** mines through your own node.
 
@@ -20,7 +20,7 @@ Choose **Pool + search (TLS)** in Desktop or use `--mode search` in the Referenc
 | Friend’s suffix | `vanite-miner --mode search --suffix bead --public-request public-request.json` |
 | Open bounty | `vanite-miner --mode search --bounty 0x<opening-id>` |
 
-In Desktop, use **Search for a vanity address** for your own prefix or suffix, or load your friend’s public request. Return the saved receipt to your friend so they can recover the address offline. For a bounty, select an open listing in **Bounties** and use **Claim match** when Desktop finds one. Bounty listings need a synced node and claims use the finder’s local validating node. Personal and friend searches need only the TLS pool connection.
+In Desktop, use **Search for a vanity address** for your own prefix or suffix, or load your friend’s public request. Return the saved receipt to your friend so they can recover the address offline. For a bounty, open **Bounties**, choose an open listing and click **Search selected**. Choose **Claim match** after the miner finds a match. Desktop and the CLI read the listing and submit the locally signed claim through the public wallet RPC at `https://rpc.vanite.org`. A pool miner can do this without installing a node. Personal and friend searches need only the TLS pool connection.
 
 The pool counts qualifying shares toward the same PPLNS window and hourly payouts. A bounty pays the finder wallet through a separate on-chain claim, even when the matched address does not win a block.
 
