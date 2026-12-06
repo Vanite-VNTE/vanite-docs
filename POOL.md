@@ -20,6 +20,8 @@ Choose **Pool + search (TLS)** in Desktop or use `--mode search` in the Referenc
 | Friend’s suffix | `vanite-miner --mode search --suffix bead --public-request public-request.json` |
 | Open bounty | `vanite-miner --mode search --bounty 0x<opening-id>` |
 
+Use `vanite-wallet list` to find an open bounty. Replace `0x<opening-id>` with its full ID. After a match, run `vanite-wallet claim 0x<opening-id>` from the same wallet. The finder needs enough spendable test VNTE for the claim fee. [Wallet RPC and fee quotes](TESTNET.md#public-wallet-rpc)
+
 In Desktop, use **Search for a vanity address** for your own prefix or suffix, or load your friend’s public request. Return the saved receipt to your friend so they can recover the address offline. For a bounty, open **Bounties**, choose an open listing and click **Search selected**. Choose **Claim match** after the miner finds a match. Desktop and the CLI read the listing and submit the locally signed claim through the public wallet RPC at `https://rpc.vanite.org`. A pool miner can do this without installing a node. Personal and friend searches need only the TLS pool connection.
 
 The pool counts qualifying shares toward the same PPLNS window and hourly payouts. A bounty pays the finder wallet through a separate on-chain claim, even when the matched address does not win a block.

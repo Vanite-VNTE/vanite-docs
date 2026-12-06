@@ -2,21 +2,43 @@
 
 Download the x86-64 Desktop or CLI archive for your operating system. Install the node if you want to solo mine or independently validate the chain. Verify each archive against the SHA-256 manifest on its release page. V3 starts with zero issuance and a fresh database. Existing private keys still derive the same addresses. V2 balances, open jobs and pending transactions belong to the v2 chain. [Node 0.3.0](https://github.com/Vanite-VNTE/vanite-node/releases/tag/v0.3.0) · [Desktop and tools 0.7.0](https://github.com/Vanite-VNTE/vanite-tools/releases/tag/v0.7.0)
 
-~~~sh
-./vanite-node --chain public-v3 --base-path ./public-v3-data --database paritydb --sync full --no-mdns
-~~~
-
-On Windows run `.\vanite-node.exe` with the same arguments. The default public seed is `seed.vanite.org:30333`. Allow inbound TCP 30333 to accept peers on your own node. The node keeps archive state and provides JSON-RPC on loopback port 9946. To use your own node for the wallet, set **Node settings → Wallet and bounty RPC URL** to `http://127.0.0.1:9946`, or use `vanite-wallet --wallet-rpc http://127.0.0.1:9946 status`. [Seed operator cutover](https://github.com/Vanite-VNTE/vanite-node/blob/v0.3.0/SEED-V3.md)
-
 ## Mine with the public pool
 
 In Desktop, choose **Miner → Pool (TLS)** and press **Start mining**. With the Reference Miner, run `vanite-miner --mode tls`. Both connect to `stratum+tls://pool.vanite.org:3443` and use your wallet’s receiving address by default. The pool charges a 0% fee. [Connection settings and payouts](POOL.md) · [Pool dashboard](https://pool.vanite.org/)
 
 To search while earning shares, choose **Pool + search (TLS)** or run `vanite-miner --mode search --prefix cafe`. Port 3444 also accepts your friend’s public request and finder-bound bounty jobs. [Search while earning pool shares](POOL.md#search-while-earning-pool-shares)
 
-## Verify your node
+## Public wallet RPC
 
-Query `chain_getBlockHash` with `[0]`. Expect `0x0d07c2c24eba3c6adebcfa2145a63edcf60dc0a573f5483560eeedcfacfe49d1`. Check peers and sync with `system_health`. Use `vanity_tip` for the selected height, hash and cumulative work. This PoW chain can report genesis as the finalized head while its selected chain advances.
+Desktop and the CLI default to `https://rpc.vanite.org` on public v3. You can read balances, send VNTE, browse or post bounties and claim pool search matches without installing a node. Signing happens on your machine. The gateway supplies the chain view and forwards signed transfers, bounty openings and finder claims. [Wallet RPC status](https://rpc.vanite.org/readyz)
+
+Send one JSON-RPC 2.0 request per HTTPS POST. This read-only example returns the indexed height, block hash and genesis.
+
+~~~sh
+curl -sS https://rpc.vanite.org/ -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","id":1,"method":"vanity_tip","params":[]}'
+~~~
+
+| Wallet operation | RPC request |
+|---|---|
+| Read an account | `vanity_account` with an address and a canonical block hash |
+| Browse bounties | `vanity_listBounties` with `[null, null]` for the first page. To continue, pass the returned `head.hash` and `next` cursor. |
+| Look up a bounty | `vanity_bounty` with its opening ID and a canonical block hash |
+| Quote a transaction fee | `vanity_fee` with the locally signed transaction and a canonical block hash |
+| Submit a transaction | `author_submitExtrinsic` with the signed transfer, bounty opening or claim |
+
+A signed claim contains the finder's offset. The wallet RPC receives it with the fee quote, before the transaction is broadcast. To check the chain yourself and obtain the quote locally, set **Node settings → Wallet and bounty RPC URL** to `http://127.0.0.1:9946` or use `vanite-wallet --wallet-rpc http://127.0.0.1:9946 status` with your own synced node. [Bounty disclosure and payment](PROTOCOL.md#bounty-transitions)
+
+## Run your own node
+
+~~~sh
+./vanite-node --chain public-v3 --base-path ./public-v3-data --database paritydb --sync full --no-mdns
+~~~
+
+On Windows run `.\vanite-node.exe` with the same arguments. The default public seed is `seed.vanite.org:30333`. Allow inbound TCP 30333 to accept peers. The node keeps archive state and serves JSON-RPC on loopback port 9946. Solo mining connects to this node for work. [Seed operator cutover](https://github.com/Vanite-VNTE/vanite-node/blob/v0.3.0/SEED-V3.md)
+
+### Verify your node
+
+Query your node's loopback RPC with `chain_getBlockHash` and `[0]`. Expect `0x0d07c2c24eba3c6adebcfa2145a63edcf60dc0a573f5483560eeedcfacfe49d1`. Check peers and sync with `system_health`. The node's `vanity_tip` includes the selected height, hash and cumulative work. This PoW chain can report genesis as the finalized head while its selected chain advances. The methods below are served by the full node.
 
 | RPC method | Positional parameters | Result |
 |---|---|---|
@@ -31,9 +53,7 @@ Query `chain_getBlockHash` with `[0]`. Expect `0x0d07c2c24eba3c6adebcfa2145a63ed
 
 ## Wallets and bounties
 
-Desktop and the CLI use `https://rpc.vanite.org` for public wallet and bounty operations. You can read balances, send VNTE, browse or post bounties, and claim pool search matches without a local node. Your wallet signs on your machine and submits signed transactions through the gateway. [Wallet RPC status](https://rpc.vanite.org/readyz)
-
-Open Desktop or run `vanite-wallet address`. The default wallet directory is `~/.vanite-v3`. Mine test VNTE or receive it from another participant to fund an opening or pay a claim fee. Desktop displays spendable and held balances. Its wallet files tab creates password-encrypted backups. [Desktop startup](https://github.com/Vanite-VNTE/vanite-tools/blob/v0.7.0/desktop/START.md)
+Open Desktop or run `vanite-wallet address` to get your receiving address. The default wallet directory is `~/.vanite-v3`. To fund a bounty or a claim fee, request test VNTE from the faucet, mine it, or receive it from another participant. Desktop displays spendable and held balances. Its wallet files tab creates password-encrypted backups. [Testnet faucet](https://explorer.vanite.org/faucet) · [Desktop startup](https://github.com/Vanite-VNTE/vanite-tools/blob/v0.7.0/desktop/START.md)
 
 To import a standalone v2 wallet key, stop the old wallet, keep a private backup, and use a new directory. Substitute your original receiving address.
 
@@ -48,10 +68,10 @@ A buyer can post a suffix bounty worth 5 test VNTE with `vanite-wallet post suff
 
 ## Search for a friend
 
-A friend can mine a vanity address for its owner while collecting block rewards at their own address. This direct exchange requires no bounty or chain fee.
+A friend can search for the owner's vanity address while earning pool shares or solo block rewards at the finder's own payout address. This direct exchange requires no bounty or chain fee.
 
 1. The owner creates a fresh private request for exactly one address with `vanite-wallet create-request my-request --prefix cafe`. Share only `my-request/public-request.json`.
-2. The finder runs `vanite-miner --prefix cafe --public-request public-request.json` with the agreed prefix and the received public file. Return the matching receipt to the owner.
+2. The finder runs `vanite-miner --mode search --prefix cafe --public-request public-request.json` with the agreed prefix and public file. To solo mine through a local node, use `--mode solo` in the same command. Return the matching receipt to the owner.
 3. The owner runs `vanite-wallet recover-receipt my-request RECEIPT_FILE`. The wallet verifies the approved pattern and writes the spending key in the original private directory. Create a new request directory for the next address.
 
 The owner may also choose a suffix at request creation. For offline copies and recovery, keep one authoritative private request per address. [Miner and wallet guide](https://github.com/Vanite-VNTE/vanite-tools/blob/v0.7.0/README.md)

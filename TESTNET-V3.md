@@ -2,13 +2,13 @@
 
 The public genesis is `0x0d07c2c24eba3c6adebcfa2145a63edcf60dc0a573f5483560eeedcfacfe49d1`. Its difficulty anchor is December 4, 2026 at 16:00 UTC. The bootstrap peer is `seed.vanite.org:30333`. Public v3 starts with zero issuance, eight VNTE decimal places and H160 secp256k1 accounts. Miners earn the first test VNTE. V2 balances, nonces and open bounties belong to the v2 ledger. Existing private keys still derive the same addresses.
 
-Install the public v3 node and use a fresh data directory. Start it with `vanite-node --chain public-v3 --base-path ./public-v3-data --no-mdns`. Desktop and the CLI sign through the local archive node on port 9946. [Node v0.3.0](https://github.com/Vanite-VNTE/vanite-node/releases/tag/v0.3.0) · [Desktop and tools v0.4.0](https://github.com/Vanite-VNTE/vanite-tools/releases/tag/v0.4.0) · [Ubuntu seed cutover](https://github.com/Vanite-VNTE/vanite-node/blob/v0.3.0/SEED-V3.md)
+Desktop and Reference Miner v0.7.0 use `https://rpc.vanite.org` for public wallet and bounty operations. The wallet signs on your machine. You can browse, post and claim bounties without running a local node. For solo mining or independent validation, run node v0.3.0 with `vanite-node --chain public-v3 --base-path ./public-v3-data --no-mdns` in a fresh data directory. [Desktop and Reference Miner v0.7.0](https://github.com/Vanite-VNTE/vanite-tools/releases/tag/v0.7.0) · [Node v0.3.0](https://github.com/Vanite-VNTE/vanite-node/releases/tag/v0.3.0) · [Wallet and node settings](TESTNET.md)
 
-The network also has a 0% fee mining pool for `vanite/1` Stratum clients. [Pool guide](POOL.md) · [Live pool dashboard](https://pool.vanite.org/)
+The 0% fee pool serves ordinary jobs on ports 3443 (TLS) and 3333 (TCP) using `vanite/1`. The dedicated TLS search port 3444 uses `vanite/search/1` so miners can earn pool shares while searching a personal pattern, a friend's request or a bounty. [Pool guide](POOL.md) · [Live pool dashboard](https://pool.vanite.org/)
 
 ## Transactions and fees
 
-The outer transaction is a signed SDK v4 extrinsic. Its signed extensions cover the runtime spec and transaction versions, genesis, era, nonce, dispatch weight and transaction payment. The reference wallet signs mortal transactions using a 64-block era and a zero tip. Its trusted validator checks the fixed eight-decimal denomination. Other participants can sign a tip. Transaction payment charges for encoded length and execution weight, and the PoW author receives the fees. A dispatched failure still pays the SDK fee. The wallet and explorer use the block's dispatch events to report the outcome.
+The outer transaction is a signed SDK v4 extrinsic. Its signed extensions cover the runtime spec and transaction versions, genesis, era, nonce, dispatch weight and transaction payment. The reference wallet checks the network's eight-decimal denomination and signs mortal transactions using a 64-block era and a zero tip. Other participants can sign a tip. Transaction payment charges for encoded length and execution weight, and the PoW author receives the fees. A dispatched failure still pays the SDK fee. The wallet and explorer use the block's dispatch events to report the outcome.
 
 ## Bounty work and delivery
 
@@ -20,9 +20,11 @@ Claims get a per-bounty pool conflict tag and reserved operational block capacit
 
 ## Original security findings
 
+The table records the v3 launch behavior. Desktop and Reference Miner v0.7.0 added the public wallet RPC option described below.
+
 | # | Severity | Finding | V3 change |
 |---|---|---|---|
-| 1 | High | Selected RPC can induce premature offset disclosure | The validating loopback node handles signing, fee queries, retries and submission. The signed claim binds the finder. |
+| 1 | High | Selected RPC can induce premature offset disclosure | The launch wallet signed locally and used the participant's loopback node for eligibility, fee queries and submission. The signed claim binds the finder. |
 | 2 | High | Untrusted decimals change signed transfer amounts or fees | The wallet requires eight decimals and converts amounts locally. |
 | 3 | Medium | Cheap openings fill a shared 32-slot expiry bucket | Each funded opening gets a separately keyed deadline. Refunds also have a permissionless settlement call. |
 | 4 | Medium | A replacement reservation can redirect a disclosed offset | The mined work commits to the finder and the specific bounty terms. |
@@ -40,6 +42,8 @@ Claims get a per-bounty pool conflict tag and reserved operational block capacit
 
 ## Remaining assumptions
 
+The public wallet RPC supplies the chain view used to check a bounty. It receives the signed claim and its offset when the wallet requests a fee quote, before broadcast. To verify the chain yourself and keep the offset on your machine until broadcast, select your synced local node as the wallet RPC. [Wallet RPC settings](TESTNET.md#public-wallet-rpc)
+
 PoW settlement is probabilistic. A buyer can learn a broadcast scalar even if the claim is later censored, expires, or is removed by a reorganization. The finder binding prevents another signer from collecting the reward with that same proof. Block producers control inclusion, and independent valid claims can still compete.
 
 A split-key request copied before consumption contains the same secret on both machines. Keep one authoritative private request and use a fresh request for another address. Previously exported v2 keys that shared a base retain their original exposure.
@@ -47,6 +51,12 @@ A split-key request copied before consumption contains the same secret on both m
 The explorer's proxied deployment requires the actual ingress IP and one trusted hop that replaces forwarded client addresses. The opening public mining target uses the v2 launch estimate of 500 million candidates per second and a 60-second block interval. The network retargets as mining proceeds.
 
 ## Release verification
+
+### Desktop and Reference Miner v0.7.0
+
+All 43 client tests passed. A separate two-node rehearsal verified a transfer, bounty opening, TLS pool shares, claim, finder payment and buyer key recovery with the wallet's local node port closed. [v0.7.0 release](https://github.com/Vanite-VNTE/vanite-tools/releases/tag/v0.7.0)
+
+### Public v3 launch rehearsal
 
 The packaged Windows and Linux nodes synchronized across two machines. The 27 client tests covered mining, payment, claiming, wallet restart, key recovery, explorer indexing and peer synchronization. In a separate settlement run, 36 funded bounties had the same deadline. The nodes released 32 principals in the first block and four in the next. Both nodes agreed on the block hash and final held balance.
 

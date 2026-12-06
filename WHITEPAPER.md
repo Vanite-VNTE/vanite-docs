@@ -64,7 +64,7 @@ At opening height O the chain holds at least one VNTE. A claim can succeed after
 
 ### Disclosure policy
 
-The reference wallet counts three confirmations including the opening block. It checks the approved terms, current selected head, sync status and a three-block inclusion margin through its own validating node. It checks eligibility again before retrying a signed claim. Delayed inclusion and reorganizations can still leave a finder unpaid after disclosure.
+The reference wallet counts three confirmations including the opening block. It checks the approved terms, chain head, sync status and a three-block inclusion margin using the configured wallet RPC. The wallet signs locally and rechecks eligibility before submission or retry. A public gateway sees the claim offset in the signed fee request, before broadcast. A finder using their own synced node obtains that quote locally. Delayed inclusion and reorganizations can still leave a finder unpaid after disclosure.
 
 ---
 
@@ -82,10 +82,10 @@ For height h >= 1, era e=floor((h-1)/2,100,000). The subsidy in atoms is floor(5
 
 ### Participant software
 
-The node implements networking, archive storage, PoW verification and the native ledger. The reference miner can work for a block reward alone, search a personal pattern, or select an on-chain bounty. The wallet stores the buyer's secret before submitting an opening. It signs locally and requests the SDK fee from its own archive node. The explorer indexes included transactions and their actual fees. V3 bounties support lowercase hexadecimal prefixes and suffixes of one to forty digits.
+The node validates work and archives the ledger. Solo miners request work from a node. Pool miners can earn shares while searching a personal pattern, a friend's request or a bounty on the TLS search port. The pool distributes block rewards by the difficulty of shares in its pay-per-last-N-shares window. A successful bounty claim pays the signing finder. The wallet stores the buyer's secret before submitting an opening. It signs locally and uses the public wallet RPC by default. The explorer indexes included transactions and their fees. V3 bounties accept lowercase hexadecimal prefixes and suffixes of one to forty digits.
 
 ### Further reading
 
 The protocol specification gives the preheader layout, target adjustment, SDK transaction encoding and genesis identifier. The testnet guide lists the RPC methods. The node source pins the Polkadot SDK revision. SEC 2 defines the secp256k1 curve.
 
-[Protocol specification](PROTOCOL.md) · [Testnet and RPC guide](TESTNET.md) · [Node source](https://github.com/Vanite-VNTE/vanite-node/tree/v0.3.0) · [Reference software](https://github.com/Vanite-VNTE/vanite-tools/tree/v0.4.0) · [SEC 2](https://www.secg.org/sec2-v2.pdf)
+[Protocol specification](PROTOCOL.md) · [Testnet and RPC guide](TESTNET.md) · [Pool guide](POOL.md) · [Node source](https://github.com/Vanite-VNTE/vanite-node/tree/v0.3.0) · [Reference software](https://github.com/Vanite-VNTE/vanite-tools/tree/v0.7.0) · [SEC 2](https://www.secg.org/sec2-v2.pdf)

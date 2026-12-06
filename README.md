@@ -2,13 +2,16 @@
 
 Vanite (VNTE) is a proof-of-work blockchain where miners can also search for split-key vanity addresses. A buyer posts a pattern and locks a reward. A finder can prove a matching address and collect that reward while the buyer keeps the spending key.
 
+On public testnet v3, Desktop and Reference Miner v0.7.0 run on Windows and Linux x86-64. You can use the wallet and search a bounty while mining with the pool on a machine without a node. Solo mining uses a synced v3 node. [Desktop and Reference Miner downloads](https://github.com/Vanite-VNTE/vanite-tools/releases/tag/v0.7.0)
+
 | Read or run | Location |
 |---|---|
 | Public testnet v3, downloads and security changes | [v3 network and findings](TESTNET-V3.md) |
 | Whitepaper | [Download the PDF](Vanite-Whitepaper.pdf) · [Read the Markdown](WHITEPAPER.md) |
 | V3 consensus, issuance, fees and bounty transactions | [Protocol specification](PROTOCOL.md) |
-| V3 node, wallet and RPC setup | [Testnet guide](TESTNET.md) |
-| Public testnet mining pool (0% fee) | [Connection settings and payouts](POOL.md) · [Live dashboard](https://pool.vanite.org/) |
+| V3 node and wallet setup | [Testnet guide](TESTNET.md) · [Public wallet RPC](TESTNET.md#public-wallet-rpc) |
+| Public mining pool (0% pool fee) | [Pool connections, PPLNS and hourly payouts](POOL.md) · [Search while earning shares](POOL.md#search-while-earning-pool-shares) · [Live dashboard](https://pool.vanite.org/) |
+| Block explorer and network statistics | [Explore the chain](https://explorer.vanite.org/) · [Network hashrate and difficulty](https://explorer.vanite.org/network) |
 | Historical v2 documentation | [v2 protocol, guides and whitepaper](https://github.com/Vanite-VNTE/vanite-docs/tree/8578dff103b5fda7a31283897b78feeac370967f) |
 | Node source and release binaries | [vanite-node](https://github.com/Vanite-VNTE/vanite-node) |
 | Miner, wallet and explorer | [vanite-tools](https://github.com/Vanite-VNTE/vanite-tools) |
