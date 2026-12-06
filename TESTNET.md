@@ -1,6 +1,6 @@
 # Join Vanite public testnet v3
 
-Download the x86-64 node and Desktop or CLI archive for your operating system. Verify each archive against the SHA-256 manifest on its release page. V3 starts with zero issuance and a fresh database. Existing private keys still derive the same addresses. V2 balances, open jobs and pending transactions belong to the v2 chain. [Node 0.3.0](https://github.com/Vanite-VNTE/vanite-node/releases/tag/v0.3.0) · [Desktop and tools 0.4.0](https://github.com/Vanite-VNTE/vanite-tools/releases/tag/v0.4.0)
+Download the x86-64 node and Desktop or CLI archive for your operating system. Verify each archive against the SHA-256 manifest on its release page. V3 starts with zero issuance and a fresh database. Existing private keys still derive the same addresses. V2 balances, open jobs and pending transactions belong to the v2 chain. [Node 0.3.0](https://github.com/Vanite-VNTE/vanite-node/releases/tag/v0.3.0) · [Desktop and tools 0.5.0](https://github.com/Vanite-VNTE/vanite-tools/releases/tag/v0.5.0)
 
 ~~~sh
 ./vanite-node --chain public-v3 --base-path ./public-v3-data --database paritydb --sync full --no-mdns
@@ -10,7 +10,7 @@ On Windows run `.\vanite-node.exe` with the same arguments. The default public s
 
 ## Mine with the public pool
 
-The testnet v3 pool accepts `vanite/1` Stratum clients at `stratum+tls://pool.vanite.org:3443` and charges a 0% pool fee. Use your public Vanite receiving address as the worker name. [Connection settings and payouts](POOL.md) · [Pool dashboard](https://pool.vanite.org/)
+In Desktop, choose **Miner → Pool (TLS)** and press **Start mining**. With the Reference Miner, run `vanite-miner --mode tls`. Both connect to `stratum+tls://pool.vanite.org:3443` and use your wallet’s receiving address by default. The pool charges a 0% fee. [Connection settings and payouts](POOL.md) · [Pool dashboard](https://pool.vanite.org/)
 
 ## Verify your node
 
@@ -29,7 +29,7 @@ Query `chain_getBlockHash` with `[0]`. Expect `0x0d07c2c24eba3c6adebcfa2145a63ed
 
 ## Wallets and bounties
 
-Open Desktop or run `vanite-wallet address`. The default wallet directory is `~/.vanite-v3`. Mine test VNTE or receive it from another participant to fund an opening or pay a claim fee. Desktop displays spendable and held balances. Its wallet files tab creates password-encrypted backups. [Desktop startup](https://github.com/Vanite-VNTE/vanite-tools/blob/v0.4.0/desktop/START.md)
+Open Desktop or run `vanite-wallet address`. The default wallet directory is `~/.vanite-v3`. Mine test VNTE or receive it from another participant to fund an opening or pay a claim fee. Desktop displays spendable and held balances. Its wallet files tab creates password-encrypted backups. [Desktop startup](https://github.com/Vanite-VNTE/vanite-tools/blob/v0.5.0/desktop/START.md)
 
 To import a standalone v2 wallet key, stop the old wallet, keep a private backup, and use a new directory. Substitute your original receiving address.
 
@@ -38,7 +38,7 @@ vanite-wallet --directory NEW_DIRECTORY import-v2 OLD_DIRECTORY --expect-address
 vanite-wallet --directory NEW_DIRECTORY address
 ~~~
 
-The imported key retains its address. V3 has its own balance and nonce. A v2 signed transaction can only execute on its original chain. [Wallet import and backup](https://github.com/Vanite-VNTE/vanite-tools/blob/v0.4.0/README.md#wallet)
+The imported key retains its address. V3 has its own balance and nonce. A v2 signed transaction can only execute on its original chain. [Wallet import and backup](https://github.com/Vanite-VNTE/vanite-tools/blob/v0.5.0/README.md#wallet)
 
 A buyer can post a suffix bounty worth 5 test VNTE with `vanite-wallet post suffix cafe 5 720`. The buyer funds the principal and the quoted opening fee. In Desktop the finder selects the listing, mines for its pattern, then chooses **Claim match**. A single signed finder-bound claim costs one SDK transaction fee. The finder needs spendable VNTE for that fee. The wallet checks the original terms, opening confirmations and time remaining. Use `vanite-wallet recover ID` for a paid address. Unpaid principal becomes refundable at the signed deadline. [Bounty rules](PROTOCOL.md#bounty-transitions)
 
@@ -50,4 +50,4 @@ A friend can mine a vanity address for its owner while collecting block rewards 
 2. The finder runs `vanite-miner --prefix cafe --public-request public-request.json` with the agreed prefix and the received public file. Return the matching receipt to the owner.
 3. The owner runs `vanite-wallet recover-receipt my-request RECEIPT_FILE`. The wallet verifies the approved pattern and writes the spending key in the original private directory. Create a new request directory for the next address.
 
-The owner may also choose a suffix at request creation. For offline copies and recovery, keep one authoritative private request per address. [Miner and wallet guide](https://github.com/Vanite-VNTE/vanite-tools/blob/v0.4.0/README.md)
+The owner may also choose a suffix at request creation. For offline copies and recovery, keep one authoritative private request per address. [Miner and wallet guide](https://github.com/Vanite-VNTE/vanite-tools/blob/v0.5.0/README.md)

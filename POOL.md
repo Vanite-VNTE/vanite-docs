@@ -4,7 +4,13 @@ The public testnet v3 pool pays block rewards in test VNTE and charges a **0% po
 
 ## Connect a miner
 
-Use a client that implements Vanite’s `vanite/1` profile for Stratum V1. Vanite Miner and Desktop v0.4.0 use a node RPC endpoint for mining. Their node URL field expects an HTTP RPC URL. [v0.4.0 release](https://github.com/Vanite-VNTE/vanite-tools/releases/tag/v0.4.0)
+Vanite Desktop and the Reference Miner support solo mining and both pool transports starting in v0.5.0. Download the Windows or Linux x86-64 release and verify the archive against its SHA-256 manifest. [Desktop and Reference Miner downloads](https://github.com/Vanite-VNTE/vanite-tools/releases/tag/v0.5.0)
+
+In **Desktop → Miner**, choose **Pool (TLS)**, select CPU or GPU and press **Start mining**. The pool URL is prefilled. Leave the reward address blank to use your active wallet or enter another public testnet receiving address. **Accepted shares** counts work credited by the pool during this session. **Pool (TCP)** uses the plain TCP port. Choose **Solo** to mine through your node or run a vanity or bounty search.
+
+With the Reference Miner, run `vanite-miner --mode tls --backend gpu --device 0`. For CPU mining, use `--backend cpu`. The `--rig` flag adds a worker label and `--recipient` selects a receiving address. Use `--mode tcp` for plain TCP or `--mode solo` for solo mining.
+
+Other `vanite/1` Stratum clients can use the following settings.
 
 | Miner setting | Value |
 |---|---|
