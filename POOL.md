@@ -27,12 +27,18 @@ Other `vanite/1` Stratum clients can use the following settings.
 
 ## Rewards and payouts
 
-When the pool finds a block, it takes a snapshot of the last **512 accepted shares** and weights them by difficulty. After **30 successor blocks**, the pool credits each contributor’s portion of the canonical block’s subsidy and included fees. Orphaned blocks earn zero.
+The pool uses **pay per last N shares (PPLNS)**. When it finds a block, it takes a snapshot of the last **512 accepted shares**, including the winning share, and weights each by the difficulty assigned to its job. A share with 16 times the difficulty contributes 16 times the payout weight within that window. After **30 successor blocks**, the pool credits each contributor’s portion of the canonical block’s subsidy and included fees. Orphaned blocks earn zero.
+
+Both TCP and TLS use **variable difficulty (VarDiff)**. Each connection starts at the pool’s initial difficulty. The pool checks its accepted work about every 90 seconds and aims for one share every 15 seconds per worker. Vanite’s difficulty levels are 16× apart, so actual intervals vary. Desktop and Reference Miner v0.5.0 handle changes automatically. The dashboard’s hashrate estimate includes the difficulty of each accepted share.
+
+Open your payout address in **Miner lookup** to see each rig’s hashrate, latest accepted difficulty and share time, plus the percentage of weighted work you hold in the current PPLNS window. Rig labels are public on the address page. Workers using the same label appear together, and workers without a label appear as **Unnamed rig**. **Save miner on this device** adds a shortcut to the pool homepage in that browser. [Miner lookup](https://pool.vanite.org/miners)
 
 The minimum payout is **1 test VNTE** in gross credit. The network transfer fee is deducted from the outgoing payment. The dashboard shows the fee and the net amount paid. A newly accepted share can appear in miner lookup before the pool finds a block or credits a reward. [Pool blocks](https://pool.vanite.org/blocks) · [Confirmed payouts](https://pool.vanite.org/payouts)
 
 ## Client protocol
 
 Both transports serve the same Vanite block-reward jobs. Subscribe with `mining.subscribe(["vanite/1"])`, then authorize with `mining.authorize([worker, "x"])`. The subscription assigns a three-byte counter prefix and leaves five bytes for the miner.
+
+`mining.set_difficulty` announces the expected number of candidate evaluations per share for the next job on that connection. Keep each job’s target until the job expires. Workers on the same payout address may receive different targets.
 
 `mining.notify` supplies the job ID, the 205-byte preheader as hex, the 160-bit share target as hex, and a clean-jobs flag. Evaluate the original preheader using VanityPoW. Submit a qualifying counter with `mining.submit([worker, job_id, counter])`, formatting the full counter as 16 lowercase big-endian hex digits, including the assigned prefix. Use the worker name exactly as authorized. A successful submit returns `result: true`. [VanityPoW specification](PROTOCOL.md)
