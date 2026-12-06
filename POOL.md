@@ -4,7 +4,7 @@ The public testnet v3 pool pays block rewards in test VNTE and charges a **0% po
 
 ## Connect a miner
 
-Vanite Desktop and the Reference Miner support solo mining and both pool transports starting in v0.5.0. Download the Windows or Linux x86-64 release and verify the archive against its SHA-256 manifest. [Desktop and Reference Miner downloads](https://github.com/Vanite-VNTE/vanite-tools/releases/tag/v0.5.0)
+Vanite Desktop and the Reference Miner support solo mining and both pool transports starting in v0.5.0. Version 0.5.1 sizes GPU work for the selected device and the assigned share difficulty. Download the Windows or Linux x86-64 archive and verify it against the release SHA-256 manifest. [Desktop and Reference Miner downloads](https://github.com/Vanite-VNTE/vanite-tools/releases/tag/v0.5.1)
 
 In **Desktop → Miner**, choose **Pool (TLS)**, select CPU or GPU and press **Start mining**. The pool URL is prefilled. Leave the reward address blank to use your active wallet or enter another public testnet receiving address. **Accepted shares** counts work credited by the pool during this session. **Pool (TCP)** uses the plain TCP port. Choose **Solo** to mine through your node or run a vanity or bounty search.
 
@@ -29,7 +29,7 @@ Other `vanite/1` Stratum clients can use the following settings.
 
 The pool uses **pay per last N shares (PPLNS)**. When it finds a block, it takes a snapshot of the last **512 accepted shares**, including the winning share, and weights each by the difficulty assigned to its job. A share with 16 times the difficulty contributes 16 times the payout weight within that window. After **30 successor blocks**, the pool credits each contributor’s portion of the canonical block’s subsidy and included fees. Orphaned blocks earn zero.
 
-Both TCP and TLS use **variable difficulty (VarDiff)**. Each connection starts at the pool’s initial difficulty. The pool checks its accepted work about every 90 seconds and aims for one share every 15 seconds per worker. Vanite’s difficulty levels are 16× apart, so actual intervals vary. Desktop and Reference Miner v0.5.0 handle changes automatically. The dashboard’s hashrate estimate includes the difficulty of each accepted share.
+Both TCP and TLS use **variable difficulty (VarDiff)**. Each connection starts at the pool’s initial difficulty. The pool checks its accepted work about every 90 seconds and aims for one share every 15 seconds per worker. Vanite’s difficulty levels are 16× apart, so actual intervals vary. Desktop and Reference Miner v0.5.0 and later handle difficulty changes automatically. The dashboard’s hashrate estimate includes the difficulty of each accepted share.
 
 Open your payout address in **Miner lookup** to see each rig’s hashrate, latest accepted difficulty and share time, plus the percentage of weighted work you hold in the current PPLNS window. Rig labels are public on the address page. Workers using the same label appear together, and workers without a label appear as **Unnamed rig**. **Save miner on this device** adds a shortcut to the pool homepage in that browser. [Miner lookup](https://pool.vanite.org/miners)
 
