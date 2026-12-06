@@ -33,7 +33,7 @@ Both TCP and TLS use **variable difficulty (VarDiff)**. Each connection starts a
 
 Open your payout address in **Miner lookup** to see each rig’s hashrate, latest accepted difficulty and share time, plus the percentage of weighted work you hold in the current PPLNS window. Rig labels are public on the address page. Workers using the same label appear together, and workers without a label appear as **Unnamed rig**. **Save miner on this device** adds a shortcut to the pool homepage in that browser. [Miner lookup](https://pool.vanite.org/miners)
 
-The minimum payout is **1 test VNTE** in gross credit. The network transfer fee is deducted from the outgoing payment. The dashboard shows the fee and the net amount paid. A newly accepted share can appear in miner lookup before the pool finds a block or credits a reward. [Pool blocks](https://pool.vanite.org/blocks) · [Confirmed payouts](https://pool.vanite.org/payouts)
+Payout rounds open at the **top of each UTC hour**. An address with at least **1 test VNTE** in mature, unpaid credit qualifies. The pool combines that address’s eligible credit into one transfer and deducts one network fee. Smaller balances and newly earned credit carry forward. The signer confirms transfers in sequence, so a payment can arrive after the hour. The dashboard lists the network fee and the amount the miner received once the transfer has 30 successor blocks. [Pool blocks](https://pool.vanite.org/blocks) · [Confirmed payouts](https://pool.vanite.org/payouts)
 
 ## Client protocol
 
