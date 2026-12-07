@@ -88,4 +88,4 @@ The node validates work and archives the ledger. Solo miners request work from a
 
 The protocol specification gives the preheader layout, target adjustment, SDK transaction encoding and genesis identifier. The testnet guide lists the RPC methods. The node source pins the Polkadot SDK revision. SEC 2 defines the secp256k1 curve.
 
-[Protocol specification](PROTOCOL.md) · [Testnet and RPC guide](TESTNET.md) · [Pool guide](POOL.md) · [Node source](https://github.com/Vanite-VNTE/vanite-node/tree/v0.3.0) · [Reference software](https://github.com/Vanite-VNTE/vanite-tools/tree/v0.7.0) · [SEC 2](https://www.secg.org/sec2-v2.pdf)
+[Protocol specification](PROTOCOL.md) · [Testnet and RPC guide](TESTNET.md) · [Pool guide](POOL.md) · [Node source](https://github.com/Vanite-VNTE/vanite-node/tree/v0.3.0) · [Reference software](https://github.com/Vanite-VNTE/vanite-tools/tree/v0.8.0) · [SEC 2](https://www.secg.org/sec2-v2.pdf)

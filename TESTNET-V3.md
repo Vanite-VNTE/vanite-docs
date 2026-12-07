@@ -2,7 +2,7 @@
 
 The public genesis is `0x0d07c2c24eba3c6adebcfa2145a63edcf60dc0a573f5483560eeedcfacfe49d1`. Its difficulty anchor is December 4, 2026 at 16:00 UTC. The bootstrap peer is `seed.vanite.org:30333`. Public v3 starts with zero issuance, eight VNTE decimal places and H160 secp256k1 accounts. Miners earn the first test VNTE. V2 balances, nonces and open bounties belong to the v2 ledger. Existing private keys still derive the same addresses.
 
-Desktop and Reference Miner v0.7.0 use `https://rpc.vanite.org` for public wallet and bounty operations. The wallet signs on your machine. You can browse, post and claim bounties without running a local node. For solo mining or independent validation, run node v0.3.0 with `vanite-node --chain public-v3 --base-path ./public-v3-data --no-mdns` in a fresh data directory. [Desktop and Reference Miner v0.7.0](https://github.com/Vanite-VNTE/vanite-tools/releases/tag/v0.7.0) · [Node v0.3.0](https://github.com/Vanite-VNTE/vanite-node/releases/tag/v0.3.0) · [Wallet and node settings](TESTNET.md)
+Desktop and Reference Miner v0.8.0 use `https://rpc.vanite.org` for public wallet and bounty operations by default. Transactions are signed on your machine. In Desktop, choose **Full node → Start node** to validate the chain yourself. Once synced, the bundled v0.3.0 node serves wallets, bounties and solo mining. A standalone node is also available. [Desktop and Reference Miner v0.8.0](https://github.com/Vanite-VNTE/vanite-tools/releases/tag/v0.8.0) · [Node v0.3.0](https://github.com/Vanite-VNTE/vanite-node/releases/tag/v0.3.0) · [Wallet and node settings](TESTNET.md)
 
 The 0% fee pool serves ordinary jobs on ports 3443 (TLS) and 3333 (TCP) using `vanite/1`. The dedicated TLS search port 3444 uses `vanite/search/1` so miners can earn pool shares while searching a personal pattern, a friend's request or a bounty. [Pool guide](POOL.md) · [Live pool dashboard](https://pool.vanite.org/)
 
@@ -51,6 +51,10 @@ A split-key request copied before consumption contains the same secret on both m
 The explorer's proxied deployment requires the actual ingress IP and one trusted hop that replaces forwarded client addresses. The opening public mining target uses the v2 launch estimate of 500 million candidates per second and a 60-second block interval. The network retargets as mining proceeds.
 
 ## Release verification
+
+### Desktop and Reference Miner v0.8.0
+
+The redesigned Desktop includes an optional full node, multiple wallet addresses, private-key import and export, and encrypted backups for the whole wallet. Desktop and the Reference Miner can automatically submit a bounty match found during solo mining or a TLS pool search. [v0.8.0 release and checksums](https://github.com/Vanite-VNTE/vanite-tools/releases/tag/v0.8.0) · [Wallet and node guide](TESTNET.md)
 
 ### Desktop and Reference Miner v0.7.0
 

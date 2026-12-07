@@ -2,7 +2,7 @@
 
 Vanite (VNTE) is a proof-of-work blockchain where miners can also search for split-key vanity addresses. A buyer posts a pattern and locks a reward. A finder can prove a matching address and collect that reward while the buyer keeps the spending key.
 
-On public testnet v3, Desktop and Reference Miner v0.7.0 run on Windows and Linux x86-64. You can use the wallet and search a bounty while mining with the pool on a machine without a node. Solo mining uses a synced v3 node. [Desktop and Reference Miner downloads](https://github.com/Vanite-VNTE/vanite-tools/releases/tag/v0.7.0)
+Vanite Desktop and Reference Miner v0.8.0 are available for Windows and Linux x86-64 on public testnet v3. Desktop can manage multiple wallet addresses and run its own full node for solo mining. Pool miners can use the public wallet RPC and enable automatic bounty claims while searching on TLS port 3444. [Desktop and Reference Miner downloads](https://github.com/Vanite-VNTE/vanite-tools/releases/tag/v0.8.0)
 
 | Read or run | Location |
 |---|---|
